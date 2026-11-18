@@ -13,6 +13,10 @@
 
 **[Install](#install)** · **[Features](#features)** · **[How it works](#how-it-works)** · **[Releases](https://github.com/nullstacks/cookie-manager/releases)**
 
+[![Watch the launch video](docs/media/poster.jpg)](docs/media/launch.mp4)
+
+**[▶ 24-second launch video](docs/media/launch.mp4)**
+
 </div>
 
 ---
