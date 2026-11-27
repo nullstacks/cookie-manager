@@ -12,6 +12,7 @@
   --fill-strong: light-dark(#dce6f3, #334763);
   --sep: light-dark(#d9e2ee, #31415a);
   --radius: 12px;
+  --gutter: 16px;
 
   /* ink */
   --label: light-dark(#15243a, #f1f5fc);
@@ -62,6 +63,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 * { scrollbar-width: thin; scrollbar-color: var(--label-3) transparent; }
 
 .view { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; position: relative; }
+#mainView { container-type: inline-size; }
 
 /* ---------- toolbar ---------- */
 .bar { flex: none; display: flex; align-items: center; gap: 10px; min-height: 55px; padding: 0 16px; }
@@ -69,7 +71,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .site-bar {
   --site-line: #58749c;
   --site-muted: #bbceed;
-  min-height: 44px; margin: 7px 16px 5px; padding: 4px 9px;
+  min-height: 44px; margin: 7px var(--gutter) 5px; padding: 4px 9px;
   border: 1px solid var(--site-line); border-radius: var(--radius);
   background: #172e50; color: #f3f7ff;
 }
@@ -102,7 +104,7 @@ h1 { font: 700 17px/1.2 var(--font); letter-spacing: -.025em; white-space: nowra
 .back:hover { background: var(--fill); }
 
 /* ---------- search + filters ---------- */
-.tools { flex: none; padding: 0 16px 4px; }
+.tools { flex: none; padding: 0 var(--gutter) 4px; }
 .search { display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 9px; background: var(--surface); border: 1px solid var(--sep); border-radius: 8px; color: var(--label-2); cursor: text; }
 .search .ic { width: 16px; height: 16px; }
 .search:focus-within { outline: 2px solid var(--accent-ink); outline-offset: 1px; }
@@ -110,7 +112,7 @@ h1 { font: 700 17px/1.2 var(--font); letter-spacing: -.025em; white-space: nowra
 .search input::placeholder { color: var(--label-2); }
 .search input:disabled { opacity: .5; }
 
-.chips { flex: none; display: flex; gap: 5px; padding: 1px 16px 6px; overflow-x: auto; scrollbar-width: none; }
+.chips { flex: none; display: flex; gap: 5px; padding: 1px var(--gutter) 6px; overflow-x: auto; scrollbar-width: none; }
 .chips button { flex: none; height: 24px; padding: 0 6px; border: 1px solid var(--sep); border-radius: 7px; background: var(--surface); font-size: 11.5px; font-weight: 500; white-space: nowrap; transition: background .12s; }
 .chips button:hover { background: var(--fill-strong); }
 .chips button i { font-style: normal; margin-left: 4px; font-weight: 400; font-variant-numeric: tabular-nums; }
@@ -119,7 +121,9 @@ h1 { font: 700 17px/1.2 var(--font); letter-spacing: -.025em; white-space: nowra
 .chips button:disabled { opacity: .5; cursor: default; }
 
 /* ---------- list: one inset group, rows separated by hairlines ---------- */
-#list { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px 12px; border-top: 1px solid transparent; transition: border-color .15s; }
+#list { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 0 12px; padding-inline-start: var(--gutter); border-top: 1px solid transparent; transition: border-color .15s; }
+/* Size list content against the popup so the scrollbar fits in the outer gutter. */
+#list > * { inline-size: min(100%, calc(100cqi - 2 * var(--gutter))); }
 #list.scrolled { border-top-color: var(--sep); }
 .item { position: relative; flex: none; overflow: hidden; background: var(--surface); border-inline: 1px solid var(--sep); content-visibility: auto; contain-intrinsic-size: auto 54px; }
 .item:first-child { border-top: 1px solid var(--sep); border-radius: var(--radius) var(--radius) 0 0; }
