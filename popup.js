@@ -55,11 +55,15 @@ function applyTheme() {
 function paintSettings() {
   document.querySelectorAll('[data-set]').forEach(el => {
     const k = el.dataset.set;
-    if (el.classList.contains('seg')) el.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === String(S[k])));
+    if (el.classList.contains('seg')) el.querySelectorAll('button').forEach(b => paintToggle(b, b.dataset.v === String(S[k])));
     else if (el.type === 'checkbox') el.checked = !!S[k];
     else el.value = S[k];
   });
-  document.querySelectorAll('#swatches button').forEach(b => b.classList.toggle('on', b.dataset.v === S.accent));
+  document.querySelectorAll('#swatches button').forEach(b => paintToggle(b, b.dataset.v === S.accent));
+}
+function paintToggle(button, active) {
+  button.classList.toggle('on', active);
+  button.setAttribute('aria-pressed', active);
 }
 function setSetting(k, v) {
   S[k] = v;
@@ -154,7 +158,7 @@ async function init() {
   } catch {
     $('#host').textContent = 'Unsupported page';
     list.innerHTML = `<div class="empty">${ic('cookie')}<h3>Cookies unavailable here</h3><p>Cookies can only be managed on regular http and https websites.</p></div>`;
-    document.querySelectorAll('#btnAdd,#btnImport,#btnExport,#btnDeleteAll,#search,#filters button').forEach(b => (b.disabled = true));
+    document.querySelectorAll('#btnAdd,#btnSearch,#btnImport,#btnExport,#btnDeleteAll,#search,#filters button').forEach(b => (b.disabled = true));
     $('#count').textContent = 'Open a website to manage its cookies';
     return;
   }
@@ -164,7 +168,7 @@ async function init() {
     const img = new Image();
     img.alt = '';
     img.referrerPolicy = 'no-referrer';
-    img.onload = () => { $('#mark').replaceChildren(img); $('#mark').classList.add('fav'); };
+    img.onload = () => $('#mark').replaceChildren(img);
     img.src = tab.favIconUrl;
   }
   $('#impHost').textContent = url.hostname;
@@ -184,7 +188,7 @@ function rowHtml(c, i) {
   const tags = (c.secure ? '<span class="tag secure">Secure</span>' : '') + (c.httpOnly ? '<span class="tag http">HttpOnly</span>' : '');
   const v = c.value.length > 90 ? c.value.slice(0, 90) + '…' : c.value;
   const exp = c.session ? 'Session cookie' : expiryText(c.expirationDate);
-  return `<div class="item" data-i="${i}"><div class="row"><button class="hit" aria-expanded="false"><span class="l1"><span class="nm">${esc(c.name || 'New cookie')}</span>${tags}<span class="exp" title="${esc(exp)}">${esc(expShort(c))}</span></span><span class="val">${v ? esc(v) : '<i>empty</i>'}</span>${S.showDomain ? `<span class="dom">${esc(c.domain)}</span>` : ''}</button><div class="acts"><button class="icon-btn sm" data-act="copy" title="Copy value" aria-label="Copy value">${ic('copy')}</button><button class="icon-btn sm danger del" data-act="del" title="Delete" aria-label="Delete cookie">${ic('trash')}</button></div><span class="chev">${ic('chev')}</span></div></div>`;
+  return `<div class="item" data-i="${i}"><div class="row"><button class="hit" aria-expanded="false"><span class="l1"><span class="nm">${esc(c.name || 'New cookie')}</span>${tags}</span><span class="l2"><span class="val">${v ? esc(v) : '<i>empty</i>'}</span><span class="exp" title="${esc(exp)}">${esc(expShort(c))}</span></span>${S.showDomain ? `<span class="dom">${esc(c.domain)}</span>` : ''}</button><div class="acts"><button class="icon-btn sm" data-act="copy" title="Copy value" aria-label="Copy value">${ic('copy')}</button><button class="icon-btn sm danger del" data-act="del" title="Delete" aria-label="Delete cookie">${ic('trash')}</button></div><span class="chev">${ic('chev')}</span></div></div>`;
 }
 function emptyHtml() {
   return cookies.length
@@ -234,17 +238,17 @@ function buildForm(c) {
   const f = document.createElement('div');
   f.className = 'form';
   f.innerHTML = `
-    <div class="fld"><label>Name</label><input type="text" class="f-name" spellcheck="false"></div>
-    <div class="fld"><label>Value</label><textarea class="f-value" rows="3" spellcheck="false"></textarea></div>
-    <button class="adv-toggle" data-act="adv">Advanced ${ic('down')}</button>
-    <div class="adv hidden">
+    <div class="fld"><label for="cookieName">Name</label><input id="cookieName" type="text" class="f-name" spellcheck="false"></div>
+    <div class="fld"><label for="cookieValue">Value</label><textarea id="cookieValue" class="f-value" rows="3" spellcheck="false"></textarea></div>
+    <button class="adv-toggle" data-act="adv" aria-expanded="false" aria-controls="advancedFields">Advanced ${ic('down')}</button>
+    <div id="advancedFields" class="adv hidden">
       <div class="grid2">
-        <div class="fld"><label>Domain</label><input type="text" class="f-domain" spellcheck="false"></div>
-        <div class="fld"><label>Path</label><input type="text" class="f-path" spellcheck="false"></div>
+        <div class="fld"><label for="cookieDomain">Domain</label><input id="cookieDomain" type="text" class="f-domain" spellcheck="false"></div>
+        <div class="fld"><label for="cookiePath">Path</label><input id="cookiePath" type="text" class="f-path" spellcheck="false"></div>
       </div>
       <div class="grid2">
-        <div class="fld"><label>Expires</label><input type="datetime-local" step="1" class="f-exp"></div>
-        <div class="fld"><label>SameSite</label><select class="f-same plain"><option value="unspecified">Unspecified</option><option value="no_restriction">None</option><option value="lax">Lax</option><option value="strict">Strict</option></select></div>
+        <div class="fld"><label for="cookieExpiry">Expires</label><input id="cookieExpiry" type="datetime-local" step="1" class="f-exp"></div>
+        <div class="fld"><label for="cookieSameSite">SameSite</label><select id="cookieSameSite" class="f-same plain"><option value="unspecified">Unspecified</option><option value="no_restriction">None</option><option value="lax">Lax</option><option value="strict">Strict</option></select></div>
       </div>
       <div class="flags">
         <label class="frow"><span>Host only</span><input type="checkbox" class="f-host sw"></label>
@@ -323,8 +327,10 @@ list.addEventListener('click', e => {
     return;
   }
   if (act === 'adv') {
-    e.target.closest('.adv-toggle').classList.toggle('on');
-    $('.adv', item).classList.toggle('hidden');
+    const button = e.target.closest('.adv-toggle');
+    const expanded = button.classList.toggle('on');
+    button.setAttribute('aria-expanded', expanded);
+    $('.adv', item).classList.toggle('hidden', !expanded);
     return;
   }
   if (e.target.closest('.form')) return;
@@ -340,12 +346,24 @@ list.addEventListener('keydown', e => {
 });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
-  if (!$('#mainView').classList.contains('hidden')) { if (openEl) { openKey = null; closeForm(openEl); } }
-  else showView('main');
+  if (!$('#exportMenu').classList.contains('hidden')) {
+    setExportOpen(false);
+    $('#btnExport').focus();
+  } else if ($('#mainView').classList.contains('hidden')) {
+    showView('main');
+  } else if (!$('#searchTools').classList.contains('hidden')
+    && (document.activeElement === $('#search') || document.activeElement === $('#btnSearch'))) {
+    setSearchOpen(false);
+  } else if (openEl) {
+    const target = openEl.dataset.i === 'new' ? $('#btnAdd') : $('.hit', openEl);
+    openKey = null;
+    closeForm(openEl);
+    target.focus();
+  }
 });
 function setFilter(f) {
   filter = f;
-  document.querySelectorAll('#filters button').forEach(x => x.classList.toggle('on', x.dataset.f === f));
+  document.querySelectorAll('#filters button').forEach(x => paintToggle(x, x.dataset.f === f));
 }
 $('#filters').addEventListener('click', e => {
   const b = e.target.closest('button');
@@ -365,17 +383,21 @@ function addNew() {
   list.scrollTop = 0;
 }
 let armTimer;
+function setDeleteArmed(armed) {
+  $('#btnDeleteAll').classList.toggle('armed', armed);
+  $('#btnDeleteAll b').textContent = armed ? 'Confirm delete all' : 'Delete all';
+}
 async function deleteAll() {
   const b = $('#btnDeleteAll');
   if (!cookies.length) return toast('No cookies to delete', true);
   if (S.confirmDeleteAll && !b.classList.contains('armed')) {
-    b.classList.add('armed');
+    setDeleteArmed(true);
     clearTimeout(armTimer);
-    armTimer = setTimeout(() => b.classList.remove('armed'), 3000);
+    armTimer = setTimeout(() => setDeleteArmed(false), 3000);
     return;
   }
   clearTimeout(armTimer);
-  b.classList.remove('armed');
+  setDeleteArmed(false);
   const all = cookies;
   cookies = []; openKey = null;
   render();
@@ -385,7 +407,8 @@ async function deleteAll() {
 
 /* ---------- export ---------- */
 async function doExport(fmt) {
-  $('#exportMenu').classList.add('hidden');
+  setExportOpen(false);
+  $('#btnExport').focus();
   if (!cookies.length) return toast('No cookies to export', true);
   let out;
   if (fmt === 'json') {
@@ -481,26 +504,54 @@ async function doImport() {
 
 /* ---------- views & wiring ---------- */
 const VIEWS = { main: '#mainView', import: '#importView', settings: '#settingsView' };
+let currentView = 'main';
 function showView(v) {
   for (const k in VIEWS) $(VIEWS[k]).classList.toggle('hidden', k !== v);
   if (v === 'import') $('#importText').focus();
-  if (v === 'settings') paintSettings();
+  if (v === 'settings') {
+    paintSettings();
+    $('#settingsView .back').focus();
+  }
+  if (v === 'main' && currentView !== 'main') $(currentView === 'settings' ? '#btnSettings' : '#btnImport').focus();
+  currentView = v;
 }
 let searchTimer;
+function setSearchOpen(open) {
+  const search = $('#search'), button = $('#btnSearch');
+  $('#searchTools').classList.toggle('hidden', !open);
+  button.setAttribute('aria-expanded', open);
+  if (open) {
+    search.focus();
+  } else {
+    clearTimeout(searchTimer);
+    if (search.value) {
+      search.value = '';
+      render();
+    }
+    button.focus();
+  }
+}
 $('#search').addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(render, 80); });
+$('#btnSearch').onclick = () => setSearchOpen($('#searchTools').classList.contains('hidden'));
 $('#btnAdd').onclick = addNew;
 $('#btnDeleteAll').onclick = deleteAll;
 $('#btnImport').onclick = () => showView('import');
 $('#btnSettings').onclick = () => showView('settings');
 document.querySelectorAll('.back').forEach(b => (b.onclick = () => showView('main')));
 $('#btnDoImport').onclick = doImport;
+function setExportOpen(open) {
+  $('#exportMenu').classList.toggle('hidden', !open);
+  $('#btnExport').setAttribute('aria-expanded', open);
+}
 $('#btnExport').onclick = e => {
   e.stopPropagation();
   $('#menuTitle').textContent = S.exportMode === 'file' ? 'Download as' : 'Copy to clipboard as';
-  $('#exportMenu').classList.toggle('hidden');
+  const open = $('#exportMenu').classList.contains('hidden');
+  setExportOpen(open);
+  if (open) $('#exportMenu button').focus();
 };
 $('#exportMenu').onclick = e => { const b = e.target.closest('[data-fmt]'); if (b) doExport(b.dataset.fmt); e.stopPropagation(); };
-document.addEventListener('click', () => $('#exportMenu').classList.add('hidden'));
+document.addEventListener('click', () => setExportOpen(false));
 
 /* settings events */
 $('#settingsView').addEventListener('click', e => {

@@ -11,17 +11,13 @@
 [![Release](https://img.shields.io/github/v/release/nullstacks/cookie-manager?display_name=tag&sort=semver)](https://github.com/nullstacks/cookie-manager/releases/latest)
 [![No dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](#install)
 
-**[Install](#install)** · **[Features](#features)** · **[How it works](#how-it-works)** · **[Releases](https://github.com/nullstacks/cookie-manager/releases)**
-
-[![Watch the launch video](docs/media/poster.jpg)](docs/media/launch.mp4)
-
-**[▶ 24-second launch video](docs/media/launch.mp4)**
+**[Install](#install)** · **[Features](#features)** · **[Screenshots](#screenshots)** · **[Releases](https://github.com/nullstacks/cookie-manager/releases)**
 
 </div>
 
 ---
 
-Editing a cookie in the browser means opening DevTools, finding the Application tab and squinting at a table. Cookie Manager puts cookies in your toolbar instead: every cookie for the site you're on, searchable and filterable, fully editable — with lossless export and import in three standard formats. No account, no API keys, no build step, and it never makes a single network request.
+Cookie Manager puts the current site's cookies in your browser toolbar. Search by name, value, or domain, copy a value in one click, and expand a cookie to edit it. Import and export are available in three formats.
 
 ## Features
 
@@ -36,7 +32,15 @@ Editing a cookie in the browser means opening DevTools, finding the Application 
 
 ## Design
 
-The popup follows the same clean, Apple-native system as the sibling Temp Mail extension: system type, one inset grouped list with hairline separators, tinted badges, native-feeling switches and segmented controls, and semantic system colors in light and dark. Copying a cookie's value is one always-visible click; the row expands in place to edit; the delete button appears on hover and every delete is undoable. The popup height fits its content up to the 600 px cap. There are no bundled fonts or remote assets. Icons are [Lucide](https://lucide.dev) (ISC), see `THIRD_PARTY_LICENSES.md`; product and design context lives in `PRODUCT.md`.
+The popup shares Temp Mail's navy header and light and dark surfaces. The header shows the active site, cookie count, and icons for adding a cookie, searching, and opening settings. Select the search icon to reveal the search field. Filters stay visible above the list. Each cookie has a visible copy button and can be expanded in place with Enter or Space. The popup grows with its content up to 600 px. See [product and design notes](PRODUCT.md) and [icon licenses](THIRD_PARTY_LICENSES.md).
+
+## Screenshots
+
+| Cookie list in light mode | Inline editor in dark mode | Appearance settings |
+|:---:|:---:|:---:|
+| <img src="docs/media/cookie-list-light.png" alt="Cookie list in light mode with three toolbar icons and filter counts" width="300"> | <img src="docs/media/cookie-editor-dark.png" alt="Dark mode cookie editor with name, value, advanced options, and save controls" width="300"> | <img src="docs/media/cookie-settings-dark.png" alt="Dark mode settings with theme, accent, sort, and export controls" width="300"> |
+
+[Watch the original launch video](docs/media/launch.mp4)
 
 ## Install
 

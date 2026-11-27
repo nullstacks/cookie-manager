@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Cookie Manager</title>
   <link rel="stylesheet" href="popup.css">
@@ -9,36 +10,41 @@
 <body>
   <!-- MAIN -->
   <section id="mainView" class="view">
-    <header class="bar">
+    <header class="bar site-bar">
       <div class="mark" id="mark" data-icon="cookie"></div>
       <div class="ttl"><h1 id="host">Loading…</h1><p id="count"></p></div>
       <div class="bar-actions">
-        <button id="btnAdd" class="icon-btn accent" title="Add cookie" aria-label="Add cookie" data-icon="plus"></button>
+        <button id="btnAdd" class="icon-btn site-add" title="Add cookie" aria-label="Add cookie" data-icon="plus"></button>
+        <button id="btnSearch" class="icon-btn" title="Search cookies" aria-label="Search cookies" aria-expanded="false" aria-controls="searchTools" data-icon="search"></button>
         <button id="btnSettings" class="icon-btn" title="Settings" aria-label="Settings" data-icon="settings"></button>
       </div>
     </header>
 
-    <div class="tools">
+    <div class="tools hidden" id="searchTools">
       <label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="Search name, value or domain" autocomplete="off" spellcheck="false" aria-label="Search cookies"></label>
     </div>
 
     <nav class="chips" id="filters" aria-label="Filter cookies">
-      <button data-f="all" class="on">All<i></i></button><button data-f="session">Session<i></i></button><button data-f="persistent">Persistent<i></i></button><button data-f="secure">Secure<i></i></button><button data-f="httponly">HttpOnly<i></i></button>
+      <button data-f="all" class="on" aria-pressed="true">All<i></i></button>
+      <button data-f="session" aria-pressed="false">Session<i></i></button>
+      <button data-f="persistent" aria-pressed="false">Persistent<i></i></button>
+      <button data-f="secure" aria-pressed="false">Secure<i></i></button>
+      <button data-f="httponly" aria-pressed="false">HttpOnly<i></i></button>
     </nav>
 
     <div id="list"></div>
 
     <footer class="dock">
       <button id="btnImport" class="dk"><span data-icon="import"></span>Import</button>
-      <button id="btnExport" class="dk"><span data-icon="export"></span>Export</button>
+      <button id="btnExport" class="dk" aria-expanded="false" aria-controls="exportMenu"><span data-icon="export"></span>Export</button>
       <button id="btnDeleteAll" class="dk danger"><span data-icon="trash"></span><b>Delete all</b></button>
     </footer>
 
-    <div id="exportMenu" class="menu hidden" role="menu">
+    <div id="exportMenu" class="menu hidden" role="group" aria-labelledby="menuTitle">
       <div class="menu-title" id="menuTitle">Copy to clipboard as</div>
-      <button data-fmt="json" role="menuitem"><b>JSON</b><span>Full detail, can be re-imported</span></button>
-      <button data-fmt="header" role="menuitem"><b>Header string</b><span>name=value; name=value</span></button>
-      <button data-fmt="netscape" role="menuitem"><b>Netscape</b><span>cookies.txt for curl, yt-dlp</span></button>
+      <button data-fmt="json"><b>JSON</b><span>Full detail, can be re-imported</span></button>
+      <button data-fmt="header"><b>Header string</b><span>name=value; name=value</span></button>
+      <button data-fmt="netscape"><b>Netscape</b><span>cookies.txt for curl, yt-dlp</span></button>
     </div>
   </section>
 

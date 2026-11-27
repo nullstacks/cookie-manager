@@ -37,12 +37,12 @@ A full cookie editor that never touches the network: no account, no keys, no tel
 ## Brand Commitments
 
 - The previous look (serif header, bundled Young Serif / Schibsted Grotesk / IBM Plex Mono, moss-black and bone palette, red-orange accent, stamp-style tags) is released.
-- **Standing direction (user-chosen):** the same clean, Apple-native system as the sibling Temp Mail extension: system typography, inset grouped lists, hairline separators, semantic system colours, native-feeling controls, played straight. No decorative world. The six selectable accent colors are a feature and stay, restyled as system colours with blue as default.
+- **Standing direction:** follow the sibling Temp Mail extension with a navy site header, cool light and dark surfaces, system typography, and grouped rows. Use the six selectable accent colors for actions and selected states, with blue as the default.
 
 ## Evidence on Hand
 
 - Real flows and states exist in code (`popup.html`, `popup.css`, `popup.js`).
-- No screenshots, research or analytics are on hand. None may be invented.
+- The README shows the popup rendered with sample cookies in Chrome.
 
 ## Product Principles
 
