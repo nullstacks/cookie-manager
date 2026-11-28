@@ -20,17 +20,18 @@
       </div>
     </header>
 
-    <div class="tools hidden" id="searchTools">
-      <label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="Search name, value or domain" autocomplete="off" spellcheck="false" aria-label="Search cookies"></label>
+    <div class="list-controls">
+      <div class="tools hidden" id="searchTools">
+        <label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="Search name, value or domain" autocomplete="off" spellcheck="false" aria-label="Search cookies"></label>
+      </div>
+      <nav class="filters" id="filters" aria-label="Filter cookies">
+        <button data-f="all" class="on" aria-pressed="true">All<i></i></button>
+        <button data-f="session" aria-pressed="false">Session<i></i></button>
+        <button data-f="persistent" aria-pressed="false">Persistent<i></i></button>
+        <button data-f="secure" aria-pressed="false">Secure<i></i></button>
+        <button data-f="httponly" aria-pressed="false">HttpOnly<i></i></button>
+      </nav>
     </div>
-
-    <nav class="chips" id="filters" aria-label="Filter cookies">
-      <button data-f="all" class="on" aria-pressed="true">All<i></i></button>
-      <button data-f="session" aria-pressed="false">Session<i></i></button>
-      <button data-f="persistent" aria-pressed="false">Persistent<i></i></button>
-      <button data-f="secure" aria-pressed="false">Secure<i></i></button>
-      <button data-f="httponly" aria-pressed="false">HttpOnly<i></i></button>
-    </nav>
 
     <div id="list"></div>
 

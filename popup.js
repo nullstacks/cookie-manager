@@ -188,7 +188,21 @@ function rowHtml(c, i) {
   const tags = (c.secure ? '<span class="tag secure">Secure</span>' : '') + (c.httpOnly ? '<span class="tag http">HttpOnly</span>' : '');
   const v = c.value.length > 90 ? c.value.slice(0, 90) + '…' : c.value;
   const exp = c.session ? 'Session cookie' : expiryText(c.expirationDate);
-  return `<div class="item" data-i="${i}"><div class="row"><button class="hit" aria-expanded="false"><span class="l1"><span class="nm">${esc(c.name || 'New cookie')}</span>${tags}</span><span class="l2"><span class="val">${v ? esc(v) : '<i>empty</i>'}</span><span class="exp" title="${esc(exp)}">${esc(expShort(c))}</span></span>${S.showDomain ? `<span class="dom">${esc(c.domain)}</span>` : ''}</button><div class="acts"><button class="icon-btn sm" data-act="copy" title="Copy value" aria-label="Copy value">${ic('copy')}</button><button class="icon-btn sm danger del" data-act="del" title="Delete" aria-label="Delete cookie">${ic('trash')}</button></div><span class="chev">${ic('chev')}</span></div></div>`;
+  const name = esc(c.name || 'New cookie');
+  return `<div class="item" data-i="${i}"><div class="row">
+    <button class="hit" aria-expanded="false">
+      <span class="chev">${ic('chev')}</span>
+      <span class="row-content">
+        <span class="l1"><span class="nm" title="${name}">${name}</span>${tags}</span>
+        <span class="l2"><span class="val">${v ? esc(v) : '<i>empty</i>'}</span><span class="exp" title="${esc(exp)}">${esc(expShort(c))}</span></span>
+        ${S.showDomain ? `<span class="dom">${esc(c.domain)}</span>` : ''}
+      </span>
+    </button>
+    <div class="acts">
+      <button class="icon-btn sm" data-act="copy" title="Copy value" aria-label="Copy value">${ic('copy')}</button>
+      <button class="icon-btn sm danger del" data-act="del" title="Delete" aria-label="Delete cookie">${ic('trash')}</button>
+    </div>
+  </div></div>`;
 }
 function emptyHtml() {
   return cookies.length

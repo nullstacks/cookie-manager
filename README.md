@@ -32,7 +32,7 @@ Cookie Manager puts the current site's cookies in your browser toolbar. Search b
 
 ## Design
 
-The popup shares Temp Mail's navy header and light and dark surfaces. The header shows the active site, cookie count, and icons for adding a cookie, searching, and opening settings. Select the search icon to reveal the search field. Filters stay visible above the list. Each cookie has a visible copy button and can be expanded in place with Enter or Space. The popup grows with its content up to 600 px. See [product and design notes](PRODUCT.md) and [icon licenses](THIRD_PARTY_LICENSES.md).
+The header shows the active site, cookie count, and icons for Add, Search, and Settings. The filter strip shows five cookie categories with live counts. Select the search icon to reveal a field above the filters. Each row opens its inline editor from the left and keeps Copy on the right. The popup follows your theme setting and grows with its content up to 600 px. See [product and design notes](PRODUCT.md) and [icon licenses](THIRD_PARTY_LICENSES.md).
 
 ## Screenshots
 
