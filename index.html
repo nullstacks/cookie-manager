@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9ee">
+  <meta name="description" content="View, search, add, edit, and delete the current site’s cookies in Chrome or Brave. Import or export JSON, cookie headers, and Netscape files.">
+  <title>Cookie Manager | Cookie Editor for Chrome and Brave</title>
+  <link rel="canonical" href="https://nullstacks.github.io/cookie-manager/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cookie Manager">
+  <meta property="og:title" content="Cookie Manager | Cookie Editor for Chrome and Brave">
+  <meta property="og:description" content="View, search, add, edit, and delete the current site’s cookies in Chrome or Brave. Import or export JSON, cookie headers, and Netscape files.">
+  <meta property="og:url" content="https://nullstacks.github.io/cookie-manager/">
+  <meta property="og:image" content="https://nullstacks.github.io/cookie-manager/art/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cookie Manager landing page with a screenshot of the extension.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cookie Manager | Cookie Editor for Chrome and Brave">
+  <meta name="twitter:description" content="View, search, add, edit, and delete the current site’s cookies in Chrome or Brave. Import or export JSON, cookie headers, and Netscape files.">
+  <meta name="twitter:image" content="https://nullstacks.github.io/cookie-manager/art/share.jpg">
+  <meta name="twitter:image:alt" content="Cookie Manager landing page with a screenshot of the extension.">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://nullstacks.github.io/cookie-manager/#site",
+      "url": "https://nullstacks.github.io/cookie-manager/",
+      "name": "Cookie Manager",
+      "inLanguage": "en",
+      "about": {
+        "@id": "https://nullstacks.github.io/cookie-manager/#app"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://nullstacks.github.io/cookie-manager/#app",
+      "name": "Cookie Manager",
+      "url": "https://nullstacks.github.io/cookie-manager/",
+      "description": "View, search, add, edit, and delete the current site’s cookies in Chrome or Brave. Import or export JSON, cookie headers, and Netscape files.",
+      "applicationCategory": "BrowserApplication",
+      "softwareRequirements": "Desktop Chrome or Brave",
+      "softwareVersion": "1.3.0",
+      "installUrl": "https://github.com/nullstacks/cookie-manager/releases/latest",
+      "sameAs": "https://github.com/nullstacks/cookie-manager"
+    }
+  ]
+}
+  </script>
+  <link rel="icon" href="art/cookie-manager.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="enhancements.css">
+  <script src="script.js" defer></script>
+  <script src="enhancements.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header wrap">
+    <a class="brand" href="./"><img src="art/cookie-manager.png" width="30" height="30" alt="">Cookie Manager</a>
+    <nav aria-label="Main navigation">
+      <a class="nav-link" href="#inside">Features</a>
+      <a class="nav-link" href="#privacy">Privacy</a>
+      <a class="button install-link" href="install.html">Install guide</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" data-trail-scene aria-labelledby="hero-title">
+      <canvas class="cta-drawing" aria-hidden="true"></canvas>
+      <p class="compatibility"><span class="browser-marks" aria-hidden="true"><img src="art/chrome-mark.png" width="16" height="16" alt=""><img src="art/brave-mark.png" width="16" height="16" alt=""></span>For Chrome and Brave</p>
+      <h1 id="hero-title">Cookies, right<br> in your <span>toolbar.</span></h1>
+      <p class="lede">Search, edit, and organize the current site’s cookies from a single browser popup.</p>
+      <div class="actions">
+        <a class="button primary" data-trail-anchor href="https://github.com/nullstacks/cookie-manager/releases/download/v1.3.0/cookie-manager-v1.3.0.zip">Download extension <span aria-hidden="true">↓</span></a>
+        <a class="button secondary" href="https://github.com/nullstacks/cookie-manager">View on GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="showcase wide pet-stage" id="inside" aria-labelledby="showcase-title">
+      <div class="pet-lane" data-extra-pets="butter berry crumb"></div>
+      <div class="showcase-panel">
+        <div class="showcase-copy">
+          <div class="mascot" hidden><canvas data-mascot width="24" height="24" aria-hidden="true"></canvas></div>
+          <h2 id="showcase-title">A closer look at the popup.</h2>
+          <p data-preview-copy>Find cookies by name, value, or domain. Filter by session, persistent, Secure, or HttpOnly.</p>
+          <div class="preview-controls" role="group" aria-label="Extension screenshots" hidden>
+            <button type="button" data-preview="list" aria-pressed="true">Cookie list</button>
+            <button type="button" data-preview="edit" aria-pressed="false">Editor</button>
+            <button type="button" data-preview="settings" aria-pressed="false">Settings</button>
+          </div>
+        </div>
+        <figure class="product">
+          <figcaption><span aria-hidden="true" class="lights"><i></i><i></i><i></i></span>Extension preview</figcaption>
+          <div class="product-screen"><img data-preview-image src="art/cookie-list-light.png" width="400" height="438" alt="Cookie Manager showing the current site's cookie list, search and filter counts." fetchpriority="high"></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="edit wrap" aria-labelledby="edit-title">
+      <div class="edit-copy">
+        <h2 id="edit-title">One cookie.<br>One quick edit.</h2>
+        <p>Open a row to change its value, expiry, or flags. If you delete a cookie by mistake, use Undo.</p>
+        <ul class="edit-notes">
+          <li><span class="note-icon find"><img src="art/find.png" width="16" height="16" alt=""></span><div><h3>Find the right one</h3><p>Search the current site and narrow the list with live filter counts.</p></div></li>
+          <li><span class="note-icon undo"><img src="art/undo.png" width="16" height="16" alt=""></span><div><h3>Undo a deletion</h3><p>Restore a cookie after deleting it. Deleting all asks you to confirm.</p></div></li>
+        </ul>
+      </div>
+      <figure class="example" data-example>
+        <div class="example-head"><span class="example-domain">demo.example</span><span>Sample preference</span></div>
+        <div class="sample-page" data-theme="light">
+          <div class="swatch-header"><i></i><i></i><i></i></div>
+          <strong>Theme preview</strong>
+          <span data-theme-label>Light appearance</span>
+          <div class="swatch-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+        <figcaption>
+          <div class="example-value"><span>Cookie value</span><code>color_theme=<b data-value>light</b></code></div>
+          <button type="button" data-theme-toggle hidden>Set to dark</button>
+          <span class="sr-only" data-status role="status"></span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="feature-notes wrap" aria-labelledby="feature-notes-title">
+      <h2 id="feature-notes-title">Find what you need faster.</h2>
+      <ul role="list">
+        <li><h3>Filter the active site</h3><p>See counts for session, persistent, Secure, and HttpOnly cookies as you narrow the list.</p></li>
+        <li><h3>Review changes in place</h3><p>Expand a row to review its name, value, expiration, and SameSite setting before saving.</p></li>
+        <li><h3>Choose your workspace</h3><p>Pick a light or dark theme, an accent color, and a sort order that suits your list.</p></li>
+      </ul>
+    </section>
+
+    <section class="formats wrap" aria-labelledby="formats-title">
+      <div><h2 id="formats-title">Bring your cookies with you.</h2><p>Import and export in the format your workflow uses. On import, Cookie Manager recognizes the format automatically.</p></div>
+      <dl>
+        <div><dt>JSON</dt><dd>Keep the cookie fields and flags for a later re-import.</dd></div>
+        <div><dt>Cookie header</dt><dd>Use a compact <code>name=value</code> string.</dd></div>
+        <div><dt>cookies.txt</dt><dd>Use the standard Netscape text format.</dd></div>
+      </dl>
+    </section>
+
+    <section class="privacy wrap" id="privacy" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">Local by design.</h2>
+      <p>Cookie Manager uses the browser’s cookies API. It has no analytics or telemetry and saves only your preferences in extension storage.</p>
+    </section>
+
+    <section class="install wrap" id="install" aria-labelledby="install-title">
+      <div class="section-heading"><h2 id="install-title">Ready in three steps.</h2><a href="install.html">Full install guide <span aria-hidden="true">↗</span></a></div>
+      <ol>
+        <li><h3>Download and unzip</h3><p>Grab the ZIP from <a href="https://github.com/nullstacks/cookie-manager/releases/latest">GitHub Releases</a> and extract it.</p></li>
+        <li><h3>Open Extensions</h3><p>Visit <code>chrome://extensions</code> or <code>brave://extensions</code> and turn on Developer mode.</p></li>
+        <li><h3>Load the folder</h3><p>Click <b>Load unpacked</b> and choose the folder containing <code>manifest.json</code>.</p></li>
+      </ol>
+    </section>
+
+    <section class="faq wrap" aria-labelledby="faq-title">
+      <h2 id="faq-title">Good to know.</h2>
+      <div class="answers">
+        <details name="faq"><summary>Which browsers does it support?</summary><p>Cookie Manager supports desktop Chrome and Brave. The release ZIP is installed as an unpacked extension.</p></details>
+        <details name="faq"><summary>Why does it ask for access to websites?</summary><p>Chrome requires host access so the cookies API can read and edit cookies for the active site.</p></details>
+        <details name="faq"><summary>Can I restore a deleted cookie?</summary><p>Use the Undo action in the confirmation message after you delete it.</p></details>
+      </div>
+    </section>
+
+    <section class="closing" data-trail-scene aria-labelledby="closing-title">
+      <canvas class="cta-drawing" aria-hidden="true"></canvas>
+      <div>
+        <h2 id="closing-title">Open the cookie jar.</h2>
+        <a class="button primary" data-trail-anchor href="https://github.com/nullstacks/cookie-manager/releases/download/v1.3.0/cookie-manager-v1.3.0.zip">Download extension <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer wrap">
+    <a class="brand" href="./"><img src="art/cookie-manager.png" width="26" height="26" alt="">Cookie Manager</a>
+    <nav aria-label="Footer navigation"><a href="https://github.com/nullstacks/cookie-manager">GitHub</a><a href="https://github.com/nullstacks/cookie-manager/releases">Releases</a><a href="https://github.com/nullstacks/cookie-manager/issues">Issues</a></nav>
+  </footer>
+</body>
+</html>
