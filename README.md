@@ -11,7 +11,7 @@
 [![Release](https://img.shields.io/github/v/release/nullstacks/cookie-manager?display_name=tag&sort=semver)](https://github.com/nullstacks/cookie-manager/releases/latest)
 [![No dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](#install)
 
-**[Install](#install)** · **[Features](#features)** · **[Screenshots](#screenshots)** · **[Releases](https://github.com/nullstacks/cookie-manager/releases)**
+**[Website](https://cookiemanager.pages.dev/)** · **[Install](#install)** · **[Features](#features)** · **[Screenshots](#screenshots)** · **[Releases](https://github.com/nullstacks/cookie-manager/releases)**
 
 </div>
 
